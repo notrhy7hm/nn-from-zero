@@ -1,5 +1,5 @@
 import torch
-from ..engine import Value
+from engine import Value
 
 def test_sanity_check():
     x = Value(-4.0)

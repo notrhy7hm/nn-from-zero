@@ -1,22 +1,26 @@
 # Micrograd
 
-An implementation of Micrograd based on Andrej Karpathy's *Neural Networks: Zero to Hero* course.
+`engine.py` строит граф вычислений и находит градиенты методом backpropagation. В `nn.py` на его основе реализованы нейроны, слои и многослойный перцептрон.
 
-## Topics Covered
+## Запуск
 
-- Automatic differentiation (Autograd)
-- Computational graphs
-- Backpropagation
-- Loss functions
-- Gradient descent
-- Multilayer perceptrons (MLPs)
+Из корня репозитория выполните пример на Python 3.
 
-## Frameworks
+```bash
+cd 01-micrograd
+python -c "from engine import Value; x = Value(3.0); y = x**2 + x; y.backward(); print(y.data, x.grad)"
+```
 
-- PyTorch
+Для функции `y = x² + x` при `x = 3` получим значение `12.0` и производную `7.0`.
 
-## Project Structure
+## Тесты
 
-- `engine.py` — scalar-valued automatic differentiation engine.
-- `nn.py` — neural network components, including neurons, layers, and MLPs.
-- `test/test_engine.py` — unit tests for the autograd engine.
+Для сравнения результатов с PyTorch на CPU:
+
+```bash
+python -m venv ../build/venv
+source ../build/venv/bin/activate
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install pytest
+python -m pytest -q
+```

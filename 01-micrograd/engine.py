@@ -1,6 +1,9 @@
+import math
+
+
 class Value:
-    def __init__(self, value):
-        self.data = data
+    def __init__(self, value, _children=(), _op=''):
+        self.data = value
         self.grad = 0
         self._backward = lambda: None
         self._prev = set(_children)
@@ -12,7 +15,7 @@ class Value:
 
         def _backward():
             self.grad += out.grad
-            other.grad += out,grad
+            other.grad += out.grad
         out._backward = _backward
 
         return out
@@ -50,7 +53,7 @@ class Value:
     
     def sigmoid(self):
         if self.data >= 0:
-            return 1 / (1 + (-self)/exp())
+            return 1 / (1 + (-self).exp())
         
         e = self.exp()
         return e / (1 + e)
